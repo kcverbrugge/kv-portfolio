@@ -1,0 +1,5 @@
+Title: Serverless
+Context: Server architecture for portfolio website.
+Decision: Server scaling, patching, security, OS upgrades, multi-zone redundancy is most handled by cloud computing provider. No idle machine is running, no ssh access needed Short-lived computes that wake up when events arrive, then goes back to sleep when unused. True pay-per-use. Built-in fault isolation.
+Consequences: Cold starts after a quiet spell because the platform has to boot a fresh execution environment and load runtime and dependencies. Lighter runtimes are preferred like Node.js, Python, Go, and Rust.  Pay-per-use can go against with traffic spikes, DDoS, bots, or recursive triggers (Counter with concurrency caps and billing alerts). Distributed complexity. Provider Lock-in because event payload shapes, queues, and step workflows tie the glue code to AWS.
+Date: 2026-12-20

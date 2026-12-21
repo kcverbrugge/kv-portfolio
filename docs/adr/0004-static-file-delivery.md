@@ -1,0 +1,5 @@
+Title: S3 and CloudFront CDN
+Context: In production environment, static file storage and delivery for portfolio website.
+Decision: S3 stores the static files. Cost-effective-- costs pennies per gigabyte. CloudFront acts as a fast CDN to cache and deliver those files globally. Free tier is 1 TB of data transfer per month. Scalability because it caches frontend across hundreds of global edge locations, serving from whichever data center is physically closest to the user. Security-- integrates seamlessly with AWS Certificate Manager (ACM) and AWS Web Application Firewall (WAF). S3 bucket is secure since the users can only access content through CloudFront.
+Consequences: Local development and debugging is fragmented and requires extra tooling. CloudFront has aggressive caching, so new frontends will not be shown until "cache invalidation" is run or strict file-hashing strategies are configured. CloudFront logs are not centralized and have a grouping system.
+Date: 2026-12-20
